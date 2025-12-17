@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Emergency Response Interactive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Brand Colors Configuration */
+        :root {
+            --brand-purple: #532A8C;
+            --brand-purple-light: #9D8ABB;
+            --brand-lilac: #C3ACE8;
+            --brand-green: #7ABF49;
+            --brand-green-light: #96BF78;
+            --brand-bg: #F2F2F2;
+        }
+
+        body {
+            background-color: var(--brand-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        .text-brand-purple { color: var(--brand-purple); }
+        .bg-brand-purple { background-color: var(--brand-purple); }
+        .bg-brand-green { background-color: var(--brand-green); }
+        .text-brand-green { color: var(--brand-green); }
+        
+        .tab-active {
+            background-color: var(--brand-purple);
+            color: white;
+            border-bottom: 4px solid var(--brand-green);
+        }
+        
+        .tab-inactive {
+            background-color: white;
+            color: var(--brand-purple);
+            border-bottom: 4px solid var(--brand-purple-light);
+        }
+
+        .tab-inactive:hover {
+            background-color: var(--brand-lilac);
+            color: var(--brand-purple);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom Scrollbar for content area */
+        .content-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        .content-area::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--brand-purple-light); 
+            border-radius: 4px;
+        }
+        .content-area::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-purple); 
+        }
+
+        .step-connector {
+            position: absolute;
+            left: 24px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background-color: var(--brand-purple-light);
+            z-index: 0;
+        }
+        .last-step .step-connector {
+            display: none;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md p-6 border-b-4 border-[#7ABF49] flex-none">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-[#532A8C]">Emergency Response</h1>
+                <p class="text-[#9D8ABB] mt-1 text-sm font-semibold uppercase tracking-wide">RECOGNISE &gt; RESPOND &gt; RECORD</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="bg-[#F2F2F2] px-4 py-2 rounded-lg border border-[#C3ACE8] text-[#532A8C] flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-[#7ABF49]"></i>
+                    <span class="font-medium">Stay Calm. Act Fast.</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="bg-white border-b border-gray-200 flex-none">
+        <div class="max-w-5xl mx-auto grid grid-cols-3 text-center cursor-pointer font-bold text-lg">
+            <div onclick="switchTab('recognise')" id="tab-recognise" class="tab-active py-4 transition-colors duration-200 flex items-center justify-center gap-2">
+                <i data-lucide="eye" class="w-5 h-5"></i> RECOGNISE
+            </div>
+            <div onclick="switchTab('respond')" id="tab-respond" class="tab-inactive py-4 transition-colors duration-200 flex items-center justify-center gap-2">
+                <i data-lucide="activity" class="w-5 h-5"></i> RESPOND
+            </div>
+            <div onclick="switchTab('record')" id="tab-record" class="tab-inactive py-4 transition-colors duration-200 flex items-center justify-center gap-2">
+                <i data-lucide="file-text" class="w-5 h-5"></i> RECORD
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Area -->
+    <main class="flex-grow overflow-y-auto content-area p-6 relative">
+        <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-lg min-h-full p-8 border border-gray-100">
+
+            <!-- SECTION 1: RECOGNISE -->
+            <div id="content-recognise" class="space-y-6">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-[#532A8C]">Awareness: The First Line of Defence</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Dental assistants are often the first to notice subtle changes. Early detection prevents a situation from becoming a crisis.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Non-Verbal Column -->
+                    <div class="bg-[#F2F2F2] rounded-xl p-6 border-l-8 border-[#532A8C] card-hover">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-[#532A8C] text-white p-3 rounded-full">
+                                <i data-lucide="eye" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#532A8C]">Non-Verbal (Sight)</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm">
+                                <i data-lucide="user" class="w-5 h-5 text-[#7ABF49] mt-1"></i>
+                                <div>
+                                    <span class="font-bold block text-gray-800">Physical Appearance</span>
+                                    <span class="text-sm text-gray-600">Pale or flushed skin, excessive sweating (clammy), trembling.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm">
+                                <i data-lucide="wind" class="w-5 h-5 text-[#7ABF49] mt-1"></i>
+                                <div>
+                                    <span class="font-bold block text-gray-800">Breathing Patterns</span>
+                                    <span class="text-sm text-gray-600">Rapid shallow breaths (hyperventilation), gasping, or wheezing.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm">
+                                <i data-lucide="alert-circle" class="w-5 h-5 text-[#7ABF49] mt-1"></i>
+                                <div>
+                                    <span class="font-bold block text-gray-800">Body Language</span>
+                                    <span class="text-sm text-gray-600">"White-knuckle" gripping, clutching throat or chest, confusion.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Verbal Column -->
+                    <div class="bg-[#F2F2F2] rounded-xl p-6 border-l-8 border-[#7ABF49] card-hover">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-[#7ABF49] text-white p-3 rounded-full">
+                                <i data-lucide="ear" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#532A8C]">Verbal (Sound)</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-[#532A8C] mt-1"></i>
+                                <div>
+                                    <span class="font-bold block text-gray-800">Statements</span>
+                                    <span class="text-sm text-gray-600">"I feel dizzy," "I feel sick," "My chest hurts," or "I can't breathe."</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm">
+                                <i data-lucide="mic-off" class="w-5 h-5 text-[#532A8C] mt-1"></i>
+                                <div>
+                                    <span class="font-bold block text-gray-800">Sudden Silence</span>
+                                    <span class="text-sm text-gray-600">If a chatty patient suddenly stops responding, investigate immediately.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm">
+                                <i data-lucide="volume-2" class="w-5 h-5 text-[#532A8C] mt-1"></i>
+                                <div>
+                                    <span class="font-bold block text-gray-800">Audible Sounds</span>
+                                    <span class="text-sm text-gray-600">Groaning, wheezing, coughing, or choking sounds.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-[#C3ACE8] bg-opacity-30 p-4 rounded-lg flex items-center gap-4 border border-[#532A8C]">
+                    <i data-lucide="lightbulb" class="w-8 h-8 text-[#532A8C]"></i>
+                    <p class="text-[#532A8C] font-semibold">Pro Tip: Always face the patient while assisting so you can monitor their complexion and expressions continuously.</p>
+                </div>
+            </div>
+
+            <!-- SECTION 2: RESPOND -->
+            <div id="content-respond" class="hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Immediate Actions Timeline -->
+                    <div class="lg:col-span-2">
+                        <h2 class="text-2xl font-bold text-[#532A8C] mb-6">Immediate Actions Checklist</h2>
+                        <div class="relative pl-4">
+                            
+                            <!-- Step 1 -->
+                            <div class="relative flex gap-6 pb-8">
+                                <div class="step-connector"></div>
+                                <div class="relative z-10 flex-none bg-[#532A8C] w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg border-4 border-white">1</div>
+                                <div class="bg-[#F2F2F2] p-4 rounded-lg w-full shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-[#532A8C] text-lg">Alert the Dental Operator</h3>
+                                    <p class="text-gray-600 text-sm">Communicate clearly: "Doctor, Mrs Smith looks pale and feels faint."</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="relative flex gap-6 pb-8">
+                                <div class="step-connector"></div>
+                                <div class="relative z-10 flex-none bg-[#7ABF49] w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg border-4 border-white">2</div>
+                                <div class="bg-[#F2F2F2] p-4 rounded-lg w-full shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-[#532A8C] text-lg">Stop the Procedure</h3>
+                                    <p class="text-gray-600 text-sm">Clear the mouth immediately. Remove instruments, dams, and cotton rolls to clear the airway.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="relative flex gap-6 pb-8">
+                                <div class="step-connector"></div>
+                                <div class="relative z-10 flex-none bg-[#96BF78] w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg border-4 border-white">3</div>
+                                <div class="bg-[#F2F2F2] p-4 rounded-lg w-full shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-[#532A8C] text-lg">Position the Patient</h3>
+                                    <ul class="text-sm mt-1 space-y-1">
+                                        <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#532A8C]"></span> <b>Fainting:</b> Lay flat (Supine) + Elevate legs.</li>
+                                        <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#532A8C]"></span> <b>Breathing:</b> Sit upright.</li>
+                                        <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#532A8C]"></span> <b>Unconscious:</b> Recovery position (if safe).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="relative flex gap-6 pb-8 last-step">
+                                <div class="relative z-10 flex-none bg-[#532A8C] w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg border-4 border-white">4</div>
+                                <div class="bg-[#F2F2F2] p-4 rounded-lg w-full shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-[#532A8C] text-lg">Retrieve Equipment & Call 000</h3>
+                                    <p class="text-gray-600 text-sm">Get Oxygen, Emergency Kit, or AED. If unresponsive, Call 000 immediately.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- DRSABCD Sidebar -->
+                    <div class="bg-[#532A8C] rounded-xl p-6 text-white shadow-xl h-fit">
+                        <h3 class="text-xl font-bold mb-4 border-b border-[#7ABF49] pb-2 flex items-center gap-2">
+                            <i data-lucide="heart-pulse" class="w-6 h-6 text-[#7ABF49]"></i> DRSABCD
+                        </h3>
+                        <p class="text-sm mb-4 opacity-90">In any emergency involving an unconscious patient, follow this plan:</p>
+                        
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-[#7ABF49] text-[#532A8C] font-bold w-8 h-8 rounded flex items-center justify-center">D</span>
+                                <span>Danger</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-white text-[#532A8C] font-bold w-8 h-8 rounded flex items-center justify-center">R</span>
+                                <span>Response</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-white text-[#532A8C] font-bold w-8 h-8 rounded flex items-center justify-center">S</span>
+                                <span>Send for Help</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-white text-[#532A8C] font-bold w-8 h-8 rounded flex items-center justify-center">A</span>
+                                <span>Airway</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-white text-[#532A8C] font-bold w-8 h-8 rounded flex items-center justify-center">B</span>
+                                <span>Breathing</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-white text-[#532A8C] font-bold w-8 h-8 rounded flex items-center justify-center">C</span>
+                                <span>CPR</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-[#7ABF49] text-[#532A8C] font-bold w-8 h-8 rounded flex items-center justify-center">D</span>
+                                <span>Defibrillation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: RECORD -->
+            <div id="content-record" class="hidden space-y-6">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-[#532A8C]">Documentation & Reporting</h2>
+                    <p class="text-gray-600 mt-2">Accurate recording is a legal requirement and ensures accountability.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Clinical Notes Card -->
+                    <div class="border-2 border-[#9D8ABB] rounded-xl overflow-hidden bg-white shadow-lg">
+                        <div class="bg-[#9D8ABB] p-4 text-white flex items-center justify-center gap-2">
+                            <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                            <h3 class="font-bold text-lg">1. Clinical Notes</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-500 mb-4 font-style-italic">Recorded in the patient's file.</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="clock" class="w-5 h-5 text-[#532A8C]"></i>
+                                    <div>
+                                        <span class="font-bold text-[#532A8C] block">Timeline</span>
+                                        <span class="text-sm text-gray-600">Start and end time of the incident.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="activity" class="w-5 h-5 text-[#532A8C]"></i>
+                                    <div>
+                                        <span class="font-bold text-[#532A8C] block">Observations</span>
+                                        <span class="text-sm text-gray-600">Vital signs (pulse, breathing), skin colour, consciousness.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="syringe" class="w-5 h-5 text-[#532A8C]"></i>
+                                    <div>
+                                        <span class="font-bold text-[#532A8C] block">Actions Taken</span>
+                                        <span class="text-sm text-gray-600">Oxygen administered, position changes, drugs given (dosage & time).</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- WHS Report Card -->
+                    <div class="border-2 border-[#7ABF49] rounded-xl overflow-hidden bg-white shadow-lg">
+                        <div class="bg-[#7ABF49] p-4 text-white flex items-center justify-center gap-2">
+                            <i data-lucide="file-warning" class="w-6 h-6"></i>
+                            <h3 class="font-bold text-lg">2. Incident Report (WHS)</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-500 mb-4 font-style-italic">Internal safety document.</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="help-circle" class="w-5 h-5 text-[#7ABF49]"></i>
+                                    <div>
+                                        <span class="font-bold text-[#7ABF49] block">The Facts</span>
+                                        <span class="text-sm text-gray-600">What happened strictly based on facts, not opinions.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="users" class="w-5 h-5 text-[#7ABF49]"></i>
+                                    <div>
+                                        <span class="font-bold text-[#7ABF49] block">People Involved</span>
+                                        <span class="text-sm text-gray-600">Names of staff, the patient, and any witnesses.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="settings" class="w-5 h-5 text-[#7ABF49]"></i>
+                                    <div>
+                                        <span class="font-bold text-[#7ABF49] block">Contributing Factors</span>
+                                        <span class="text-sm text-gray-600">Equipment failure? Environmental hazards?</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 bg-[#F2F2F2] p-4 rounded-lg border-l-4 border-[#532A8C] text-sm text-gray-700">
+                    <strong>Remember:</strong> Clinical notes focus on the patient's health outcome. The WHS Incident Report focuses on workplace safety and prevention of future incidents.
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-[#532A8C] text-white p-4 text-center text-sm flex-none">
+        <p>Always work within your Scope of Practice.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        function switchTab(tabName) {
+            // Hide all contents
+            document.getElementById('content-recognise').classList.add('hidden');
+            document.getElementById('content-respond').classList.add('hidden');
+            document.getElementById('content-record').classList.add('hidden');
+
+            // Show selected content
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+
+            // Reset all tabs styling
+            const tabs = ['recognise', 'respond', 'record'];
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                el.classList.remove('tab-active');
+                el.classList.add('tab-inactive');
+            });
+
+            // Set active tab styling
+            const activeEl = document.getElementById('tab-' + tabName);
+            activeEl.classList.remove('tab-inactive');
+            activeEl.classList.add('tab-active');
+        }
+    </script>
+</body>
+</html>
